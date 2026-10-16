@@ -5,6 +5,8 @@ struct ContentView: View {
     @ObservedObject private var auth = AuthorizationCenter.shared
     @State private var settings = SettingsStore.load()
     @State private var showPicker = false
+    @State private var showResetConfirmation = false
+    @State private var logEntries: [String] = []
     @State private var errorMessage: String?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -18,6 +20,7 @@ struct ContentView: View {
                     appsSection
                     windowsSection
                     emergencySection
+                    debugSection
                 }
             }
             .navigationTitle("AppLocker")
@@ -27,6 +30,7 @@ struct ContentView: View {
                 guard scenePhase == .active else { return }
                 // The extensions may have changed settings (e.g. emergency unlock).
                 settings = SettingsStore.load()
+                logEntries = DebugLog.entries()
                 Blocker.reconcile(settings)
             }
         }
@@ -112,19 +116,63 @@ struct ContentView: View {
 
     private var emergencySection: some View {
         Section {
+            Stepper(value: $settings.emergencyMinutes, in: LockSettings.emergencyMinutesRange) {
+                LabeledContent("Length", value: "\(settings.emergencyMinutes) min")
+            }
+            Stepper(value: $settings.emergenciesPerDay, in: LockSettings.emergenciesPerDayRange) {
+                LabeledContent("Per day", value: "\(settings.emergenciesPerDay)")
+            }
             Label(
-                settings.emergencyAvailable ? "Emergency unlock available today" : "Emergency unlock used today",
+                "\(settings.emergenciesLeftToday) of \(settings.emergenciesPerDay) left today",
                 systemImage: "exclamationmark.shield"
             )
+            Button("Reset emergency unlocks", role: .destructive) {
+                showResetConfirmation = true
+            }
+            .confirmationDialog(
+                "Reset emergency unlocks?",
+                isPresented: $showResetConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Reset", role: .destructive) {
+                    Blocker.resetEmergencies()
+                    settings = SettingsStore.load()
+                }
+            } message: {
+                Text("Ends any running emergency and restores today's unlocks. Length and per-day settings are kept.")
+            }
+        } header: {
+            Text("Emergency unlocks")
         } footer: {
-            Text("Once a day you can unlock for \(LockSettings.emergencyMinutes) minutes from the block screen.")
+            Text("Unlock from the block screen for a few minutes of use. Leaving the app ends the emergency; reopening it shows the block screen again within about a minute.")
         }
+    }
+
+    private var debugSection: some View {
+        Section("Debug log") {
+            DisclosureGroup("Show log (\(logEntries.count))") {
+                ForEach(logEntries.reversed(), id: \.self) { entry in
+                    Text(entry).font(.caption.monospaced())
+                }
+            }
+            Button("Refresh") { logEntries = DebugLog.entries() }
+            Button("Clear log", role: .destructive) {
+                DebugLog.clear()
+                logEntries = []
+            }
+        }
+        .onAppear { logEntries = DebugLog.entries() }
     }
 
     // MARK: Helpers
 
     private func apply() {
-        SettingsStore.save(settings)
+        let saved = SettingsStore.saveUserSettings(from: settings)
+        if saved != settings {
+            // Pick up emergency state written by the extensions; this re-runs apply() once.
+            settings = saved
+            return
+        }
         do {
             try Blocker.startMonitoring(settings)
             errorMessage = nil

@@ -33,7 +33,10 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             primaryButtonLabel: .init(text: "Close", color: .black),
             primaryButtonBackgroundColor: .white,
             secondaryButtonLabel: settings.emergencyAvailable
-                ? .init(text: "Emergency: \(LockSettings.emergencyMinutes) minutes", color: .white)
+                ? .init(
+                    text: "Emergency: \(settings.emergencyMinutes) min (\(settings.emergenciesLeftToday) left)",
+                    color: .white
+                )
                 : nil
         )
     }
