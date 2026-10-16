@@ -1,0 +1,845 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 90;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		32C98B2A3081CA860051A0BC /* DeviceActivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32C98B293081CA860051A0BC /* DeviceActivity.framework */; };
+		32C98B323081CA860051A0BC /* AppLockerMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 32C98B273081CA860051A0BC /* AppLockerMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		32C98B3E3081CABF0051A0BC /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32C98B3D3081CABF0051A0BC /* ManagedSettings.framework */; };
+		32C98B463081CABF0051A0BC /* AppLockerShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 32C98B3C3081CABF0051A0BC /* AppLockerShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		32C98B503081CAD70051A0BC /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32C98B3D3081CABF0051A0BC /* ManagedSettings.framework */; };
+		32C98B523081CAD70051A0BC /* ManagedSettingsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32C98B513081CAD70051A0BC /* ManagedSettingsUI.framework */; };
+		32C98B5A3081CAD70051A0BC /* AppLockerShieldConfig.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		32C98B303081CA860051A0BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32C98B263081CA860051A0BC;
+			remoteInfo = AppLockerMonitor;
+		};
+		32C98B443081CABF0051A0BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32C98B3B3081CABF0051A0BC;
+			remoteInfo = AppLockerShieldAction;
+		};
+		32C98B583081CAD70051A0BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32C98B4E3081CAD70051A0BC;
+			remoteInfo = AppLockerShieldConfig;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		32C98B373081CA860051A0BC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				32C98B323081CA860051A0BC /* AppLockerMonitor.appex in Embed Foundation Extensions */,
+				32C98B463081CABF0051A0BC /* AppLockerShieldAction.appex in Embed Foundation Extensions */,
+				32C98B5A3081CAD70051A0BC /* AppLockerShieldConfig.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000120 /* AppLocker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppLocker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		32C98B273081CA860051A0BC /* AppLockerMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AppLockerMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		32C98B293081CA860051A0BC /* DeviceActivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DeviceActivity.framework; path = System/Library/Frameworks/DeviceActivity.framework; sourceTree = SDKROOT; };
+		32C98B3C3081CABF0051A0BC /* AppLockerShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AppLockerShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		32C98B3D3081CABF0051A0BC /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
+		32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AppLockerShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		32C98B513081CAD70051A0BC /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = Library/Frameworks/ManagedSettingsUI.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		32C98B333081CA860051A0BC /* Exceptions for "AppLockerMonitor" folder in "AppLockerMonitor" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 32C98B263081CA860051A0BC /* AppLockerMonitor */;
+		};
+		32C98B473081CABF0051A0BC /* Exceptions for "AppLockerShieldAction" folder in "AppLockerShieldAction" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */;
+		};
+		32C98B5B3081CAD70051A0BC /* Exceptions for "AppLockerShieldConfig" folder in "AppLockerShieldConfig" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
+		};
+		32C98B633081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerMonitor" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Shared.swift,
+			);
+			target = 32C98B263081CA860051A0BC /* AppLockerMonitor */;
+		};
+		32C98B643081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldAction" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Shared.swift,
+			);
+			target = 32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */;
+		};
+		32C98B653081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldConfig" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Shared.swift,
+			);
+			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		000000000000000000000010 /* AppLocker */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				32C98B633081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerMonitor" target */,
+				32C98B643081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldAction" target */,
+				32C98B653081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldConfig" target */,
+			);
+			path = AppLocker;
+			sourceTree = "<group>";
+		};
+		32C98B2B3081CA860051A0BC /* AppLockerMonitor */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				32C98B333081CA860051A0BC /* Exceptions for "AppLockerMonitor" folder in "AppLockerMonitor" target */,
+			);
+			path = AppLockerMonitor;
+			sourceTree = "<group>";
+		};
+		32C98B3F3081CABF0051A0BC /* AppLockerShieldAction */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				32C98B473081CABF0051A0BC /* Exceptions for "AppLockerShieldAction" folder in "AppLockerShieldAction" target */,
+			);
+			path = AppLockerShieldAction;
+			sourceTree = "<group>";
+		};
+		32C98B533081CAD70051A0BC /* AppLockerShieldConfig */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				32C98B5B3081CAD70051A0BC /* Exceptions for "AppLockerShieldConfig" folder in "AppLockerShieldConfig" target */,
+			);
+			path = AppLockerShieldConfig;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000130000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		32C98B243081CA860051A0BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				32C98B2A3081CA860051A0BC /* DeviceActivity.framework in Frameworks */,
+			);
+		};
+		32C98B393081CABF0051A0BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				32C98B3E3081CABF0051A0BC /* ManagedSettings.framework in Frameworks */,
+			);
+		};
+		32C98B4C3081CAD70051A0BC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				32C98B503081CAD70051A0BC /* ManagedSettings.framework in Frameworks */,
+				32C98B523081CAD70051A0BC /* ManagedSettingsUI.framework in Frameworks */,
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000010 /* AppLocker */,
+				32C98B2B3081CA860051A0BC /* AppLockerMonitor */,
+				32C98B3F3081CABF0051A0BC /* AppLockerShieldAction */,
+				32C98B533081CAD70051A0BC /* AppLockerShieldConfig */,
+				32C98B283081CA860051A0BC /* Frameworks */,
+				000000000000000000000020 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000020 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000120 /* AppLocker.app */,
+				32C98B273081CA860051A0BC /* AppLockerMonitor.appex */,
+				32C98B3C3081CABF0051A0BC /* AppLockerShieldAction.appex */,
+				32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		32C98B283081CA860051A0BC /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				32C98B293081CA860051A0BC /* DeviceActivity.framework */,
+				32C98B3D3081CABF0051A0BC /* ManagedSettings.framework */,
+				32C98B513081CAD70051A0BC /* ManagedSettingsUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000100000000 /* AppLocker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000110000000 /* Build configuration list for PBXNativeTarget "AppLocker" */;
+			buildPhases = (
+				000000000000000120000000 /* Sources */,
+				000000000000000130000000 /* Frameworks */,
+				000000000000000140000000 /* Resources */,
+				32C98B373081CA860051A0BC /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				32C98B313081CA860051A0BC /* PBXTargetDependency */,
+				32C98B453081CABF0051A0BC /* PBXTargetDependency */,
+				32C98B593081CAD70051A0BC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000010 /* AppLocker */,
+			);
+			name = AppLocker;
+			productName = MyApp;
+			productReference = 000000000000000000000120 /* AppLocker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		32C98B263081CA860051A0BC /* AppLockerMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32C98B343081CA860051A0BC /* Build configuration list for PBXNativeTarget "AppLockerMonitor" */;
+			buildPhases = (
+				32C98B233081CA860051A0BC /* Sources */,
+				32C98B243081CA860051A0BC /* Frameworks */,
+				32C98B253081CA860051A0BC /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				32C98B2B3081CA860051A0BC /* AppLockerMonitor */,
+			);
+			name = AppLockerMonitor;
+			productName = AppLockerMonitor;
+			productReference = 32C98B273081CA860051A0BC /* AppLockerMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32C98B483081CABF0051A0BC /* Build configuration list for PBXNativeTarget "AppLockerShieldAction" */;
+			buildPhases = (
+				32C98B383081CABF0051A0BC /* Sources */,
+				32C98B393081CABF0051A0BC /* Frameworks */,
+				32C98B3A3081CABF0051A0BC /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				32C98B3F3081CABF0051A0BC /* AppLockerShieldAction */,
+			);
+			name = AppLockerShieldAction;
+			productName = AppLockerShieldAction;
+			productReference = 32C98B3C3081CABF0051A0BC /* AppLockerShieldAction.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32C98B5C3081CAD70051A0BC /* Build configuration list for PBXNativeTarget "AppLockerShieldConfig" */;
+			buildPhases = (
+				32C98B4B3081CAD70051A0BC /* Sources */,
+				32C98B4C3081CAD70051A0BC /* Frameworks */,
+				32C98B4D3081CAD70051A0BC /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				32C98B533081CAD70051A0BC /* AppLockerShieldConfig */,
+			);
+			name = AppLockerShieldConfig;
+			productName = AppLockerShieldConfig;
+			productReference = 32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					000000000000000100000000 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					32C98B263081CA860051A0BC = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					32C98B3B3081CABF0051A0BC = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					32C98B4E3081CAD70051A0BC = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "AppLocker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 90;
+			productRefGroup = 000000000000000000000020 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000100000000 /* AppLocker */,
+				32C98B263081CA860051A0BC /* AppLockerMonitor */,
+				32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */,
+				32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000140000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B253081CA860051A0BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B3A3081CABF0051A0BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B4D3081CAD70051A0BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000120000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B233081CA860051A0BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B383081CABF0051A0BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		32C98B4B3081CAD70051A0BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		32C98B313081CA860051A0BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32C98B263081CA860051A0BC /* AppLockerMonitor */;
+			targetProxy = 32C98B303081CA860051A0BC /* PBXContainerItemProxy */;
+		};
+		32C98B453081CABF0051A0BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */;
+			targetProxy = 32C98B443081CABF0051A0BC /* PBXContainerItemProxy */;
+		};
+		32C98B593081CAD70051A0BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
+			targetProxy = 32C98B583081CAD70051A0BC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000011000000 /* Debug configuration for PBXProject "AppLocker" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PROJECT_UNIQUE_VALUE = IIDUK18E;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		000000000000000012000000 /* Release configuration for PBXProject "AppLocker" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.6.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PROJECT_UNIQUE_VALUE = IIDUK18E;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				WATCHOS_DEPLOYMENT_TARGET = 27.0;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		000000000000000111000000 /* Debug configuration for PBXNativeTarget "AppLocker" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLocker/AppLocker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000112000000 /* Release configuration for PBXNativeTarget "AppLocker" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLocker/AppLocker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		32C98B353081CA860051A0BC /* Debug configuration for PBXNativeTarget "AppLockerMonitor" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerMonitor/AppLockerMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		32C98B363081CA860051A0BC /* Release configuration for PBXNativeTarget "AppLockerMonitor" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerMonitor/AppLockerMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerMonitor/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerMonitor;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerMonitor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		32C98B493081CABF0051A0BC /* Debug configuration for PBXNativeTarget "AppLockerShieldAction" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerShieldAction/AppLockerShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		32C98B4A3081CABF0051A0BC /* Release configuration for PBXNativeTarget "AppLockerShieldAction" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerShieldAction/AppLockerShieldAction.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerShieldAction/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerShieldAction;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerShieldAction;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		32C98B5D3081CAD70051A0BC /* Debug configuration for PBXNativeTarget "AppLockerShieldConfig" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerShieldConfig/AppLockerShieldConfig.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerShieldConfig/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerShieldConfig;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerShieldConfig;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		32C98B5E3081CAD70051A0BC /* Release configuration for PBXNativeTarget "AppLockerShieldConfig" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppLockerShieldConfig/AppLockerShieldConfig.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppLockerShieldConfig/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AppLockerShieldConfig;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerShieldConfig;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000010000000 /* Build configuration list for PBXProject "AppLocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000011000000 /* Debug configuration for PBXProject "AppLocker" */,
+				000000000000000012000000 /* Release configuration for PBXProject "AppLocker" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		000000000000000110000000 /* Build configuration list for PBXNativeTarget "AppLocker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000111000000 /* Debug configuration for PBXNativeTarget "AppLocker" */,
+				000000000000000112000000 /* Release configuration for PBXNativeTarget "AppLocker" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		32C98B343081CA860051A0BC /* Build configuration list for PBXNativeTarget "AppLockerMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32C98B353081CA860051A0BC /* Debug configuration for PBXNativeTarget "AppLockerMonitor" */,
+				32C98B363081CA860051A0BC /* Release configuration for PBXNativeTarget "AppLockerMonitor" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		32C98B483081CABF0051A0BC /* Build configuration list for PBXNativeTarget "AppLockerShieldAction" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32C98B493081CABF0051A0BC /* Debug configuration for PBXNativeTarget "AppLockerShieldAction" */,
+				32C98B4A3081CABF0051A0BC /* Release configuration for PBXNativeTarget "AppLockerShieldAction" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		32C98B5C3081CAD70051A0BC /* Build configuration list for PBXNativeTarget "AppLockerShieldConfig" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32C98B5D3081CAD70051A0BC /* Debug configuration for PBXNativeTarget "AppLockerShieldConfig" */,
+				32C98B5E3081CAD70051A0BC /* Release configuration for PBXNativeTarget "AppLockerShieldConfig" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000000 /* Project object */;
+}
