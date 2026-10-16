@@ -20,7 +20,9 @@ struct ContentView: View {
                     appsSection
                     windowsSection
                     emergencySection
+                    #if DEBUG
                     debugSection
+                    #endif
                 }
             }
             .navigationTitle("AppLocker")
@@ -30,7 +32,9 @@ struct ContentView: View {
                 guard scenePhase == .active else { return }
                 // The extensions may have changed settings (e.g. emergency unlock).
                 settings = SettingsStore.load()
+                #if DEBUG
                 logEntries = DebugLog.entries()
+                #endif
                 Blocker.reconcile(settings)
             }
         }
@@ -126,6 +130,7 @@ struct ContentView: View {
                 "\(settings.emergenciesLeftToday) of \(settings.emergenciesPerDay) left today",
                 systemImage: "exclamationmark.shield"
             )
+            #if DEBUG
             Button("Reset emergency unlocks", role: .destructive) {
                 showResetConfirmation = true
             }
@@ -141,6 +146,7 @@ struct ContentView: View {
             } message: {
                 Text("Ends any running emergency and restores today's unlocks. Length and per-day settings are kept.")
             }
+            #endif
         } header: {
             Text("Emergency unlocks")
         } footer: {
@@ -148,6 +154,7 @@ struct ContentView: View {
         }
     }
 
+    #if DEBUG
     private var debugSection: some View {
         Section("Debug log") {
             DisclosureGroup("Show log (\(logEntries.count))") {
@@ -163,6 +170,7 @@ struct ContentView: View {
         }
         .onAppear { logEntries = DebugLog.entries() }
     }
+    #endif
 
     // MARK: Helpers
 
