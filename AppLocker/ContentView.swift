@@ -103,6 +103,8 @@ struct ContentView: View {
                         Image(systemName: "exclamationmark.triangle").foregroundStyle(.orange)
                     }
                 }
+                // Separators align to the first Text by default, which here is the "–".
+                .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
             }
             .onDelete { settings.windows.remove(atOffsets: $0) }
 
