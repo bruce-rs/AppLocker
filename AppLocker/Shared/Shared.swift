@@ -62,6 +62,11 @@ struct LockSettings: Codable, Equatable {
     ]
     var isEnabled = false
 
+    /// Registered NFC tags. While blocking is on, scanning any of them is required to turn it off
+    /// or to change settings.
+    var nfcKeys: [NFCKey] = []
+    static let maxNFCKeys = 5
+
     /// Minutes of actual use one emergency unlock grants.
     var emergencyMinutes = 15
     var emergenciesPerDay = 1
@@ -97,6 +102,10 @@ struct LockSettings: Codable, Equatable {
         selection = try c.decodeIfPresent(FamilyActivitySelection.self, forKey: .selection) ?? defaults.selection
         windows = try c.decodeIfPresent([AllowedWindow].self, forKey: .windows) ?? defaults.windows
         isEnabled = try c.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? defaults.isEnabled
+        nfcKeys = try c.decodeIfPresent([NFCKey].self, forKey: .nfcKeys)
+            ?? (try decoder.container(keyedBy: LegacyKeys.self).decodeIfPresent(String.self, forKey: .nfcKeyHash))
+                .map { [NFCKey(name: "Tag 1", hash: $0)] }
+            ?? []
         emergencyMinutes = try c.decodeIfPresent(Int.self, forKey: .emergencyMinutes) ?? defaults.emergencyMinutes
         emergenciesPerDay = try c.decodeIfPresent(Int.self, forKey: .emergenciesPerDay) ?? defaults.emergenciesPerDay
         emergencyStartedAt = try c.decodeIfPresent(Date.self, forKey: .emergencyStartedAt)
@@ -105,6 +114,18 @@ struct LockSettings: Codable, Equatable {
         emergenciesUsedOnLastDay = try c.decodeIfPresent(Int.self, forKey: .emergenciesUsedOnLastDay)
             ?? (lastEmergency == nil ? 0 : 1)
     }
+
+    /// Keys from older versions, read only for migration.
+    private enum LegacyKeys: String, CodingKey {
+        case nfcKeyHash
+    }
+}
+
+struct NFCKey: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var name: String
+    /// SHA-256 of the tag's hardware ID.
+    var hash: String
 }
 
 enum SettingsStore {
@@ -133,6 +154,7 @@ enum SettingsStore {
         settings.isEnabled = edited.isEnabled
         settings.emergencyMinutes = edited.emergencyMinutes
         settings.emergenciesPerDay = edited.emergenciesPerDay
+        settings.nfcKeys = edited.nfcKeys
         save(settings)
         return settings
     }

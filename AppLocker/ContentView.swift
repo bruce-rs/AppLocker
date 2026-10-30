@@ -8,7 +8,16 @@ struct ContentView: View {
     @State private var showResetConfirmation = false
     @State private var logEntries: [String] = []
     @State private var errorMessage: String?
+    @State private var nfcMessage: String?
+    @State private var scanner = NFCKeyScanner()
+    /// Set after scanning a registered tag; cleared when the app goes to the background.
+    @State private var settingsUnlocked = false
     @Environment(\.scenePhase) private var scenePhase
+
+    /// While blocking is on, changing settings requires scanning a registered tag first.
+    private var isLocked: Bool {
+        settings.isEnabled && !settings.nfcKeys.isEmpty && !settingsUnlocked
+    }
 
     var body: some View {
         NavigationStack {
@@ -17,6 +26,7 @@ struct ContentView: View {
                     permissionSection
                 } else {
                     statusSection
+                    nfcSection
                     appsSection
                     windowsSection
                     emergencySection
@@ -29,6 +39,8 @@ struct ContentView: View {
             .familyActivityPicker(isPresented: $showPicker, selection: $settings.selection)
             .onChange(of: settings) { apply() }
             .onChange(of: scenePhase) {
+                // Not on .inactive: the NFC scan sheet makes the app inactive.
+                if scenePhase == .background { settingsUnlocked = false }
                 guard scenePhase == .active else { return }
                 // The extensions may have changed settings (e.g. emergency unlock).
                 settings = SettingsStore.load()
@@ -62,14 +74,56 @@ struct ContentView: View {
 
     private var statusSection: some View {
         Section {
-            Toggle("Blocking enabled", isOn: $settings.isEnabled)
-                .disabled(!settings.hasSelection)
+            Toggle("Blocking enabled", isOn: blockingBinding)
+                .disabled(!settings.hasSelection || (!settings.isEnabled && settings.nfcKeys.isEmpty))
             TimelineView(.periodic(from: .now, by: 30)) { context in
                 Label(statusText(at: context.date), systemImage: statusIcon(at: context.date))
                     .foregroundStyle(.secondary)
             }
+            if settings.isEnabled && !settings.nfcKeys.isEmpty {
+                if settingsUnlocked {
+                    Button("Lock settings", systemImage: "lock") { settingsUnlocked = false }
+                } else {
+                    Button("Scan a tag to change settings", systemImage: "wave.3.right") {
+                        Task { await unlockSettings() }
+                    }
+                }
+            }
             if let errorMessage {
                 Text(errorMessage).foregroundStyle(.red)
+            }
+        }
+    }
+
+    private var nfcSection: some View {
+        Section {
+            ForEach($settings.nfcKeys) { $key in
+                Label {
+                    TextField("Name", text: $key.name)
+                        .disabled(isLocked)
+                } icon: {
+                    Image(systemName: "wave.3.right.circle.fill")
+                }
+                .deleteDisabled(isLocked)
+            }
+            .onDelete { settings.nfcKeys.remove(atOffsets: $0) }
+
+            if settings.nfcKeys.count < LockSettings.maxNFCKeys {
+                Button(settings.nfcKeys.isEmpty ? "Register NFC tag" : "Add another tag") {
+                    Task { await registerKey() }
+                }
+                .disabled(isLocked || !NFCKeyScanner.isAvailable)
+            }
+            if let nfcMessage {
+                Text(nfcMessage).foregroundStyle(.red)
+            }
+        } header: {
+            Text("NFC tags (\(settings.nfcKeys.count) of \(LockSettings.maxNFCKeys))")
+        } footer: {
+            if settings.nfcKeys.isEmpty {
+                Text("Register an NFC tag (sticker, card or key fob) to turn blocking on. Turning it off will require scanning a registered tag.")
+            } else {
+                Text("Scan any of these tags to turn blocking off or change settings. Place them where you want to be allowed in, like the kitchen or the car.")
             }
         }
     }
@@ -86,6 +140,7 @@ struct ContentView: View {
                 Label(token)
             }
             Button(settings.hasSelection ? "Change apps" : "Choose apps") { showPicker = true }
+                .disabled(isLocked)
         }
     }
 
@@ -105,6 +160,8 @@ struct ContentView: View {
                 }
                 // Separators align to the first Text by default, which here is the "–".
                 .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
+                .disabled(isLocked)
+                .deleteDisabled(isLocked)
             }
             .onDelete { settings.windows.remove(atOffsets: $0) }
 
@@ -112,6 +169,7 @@ struct ContentView: View {
                 Button("Add window") {
                     settings.windows.append(AllowedWindow(start: 9 * 60, end: 9 * 60 + 30))
                 }
+                .disabled(isLocked)
             }
         } header: {
             Text("Allowed windows")
@@ -122,12 +180,15 @@ struct ContentView: View {
 
     private var emergencySection: some View {
         Section {
-            Stepper(value: $settings.emergencyMinutes, in: LockSettings.emergencyMinutesRange) {
-                LabeledContent("Length", value: "\(settings.emergencyMinutes) min")
+            Group {
+                Stepper(value: $settings.emergencyMinutes, in: LockSettings.emergencyMinutesRange) {
+                    LabeledContent("Length", value: "\(settings.emergencyMinutes) min")
+                }
+                Stepper(value: $settings.emergenciesPerDay, in: LockSettings.emergenciesPerDayRange) {
+                    LabeledContent("Per day", value: "\(settings.emergenciesPerDay)")
+                }
             }
-            Stepper(value: $settings.emergenciesPerDay, in: LockSettings.emergenciesPerDayRange) {
-                LabeledContent("Per day", value: "\(settings.emergenciesPerDay)")
-            }
+            .disabled(isLocked)
             Label(
                 "\(settings.emergenciesLeftToday) of \(settings.emergenciesPerDay) left today",
                 systemImage: "exclamationmark.shield"
@@ -136,6 +197,7 @@ struct ContentView: View {
             Button("Reset emergency unlocks", role: .destructive) {
                 showResetConfirmation = true
             }
+            .disabled(isLocked)
             .confirmationDialog(
                 "Reset emergency unlocks?",
                 isPresented: $showResetConfirmation,
@@ -173,6 +235,55 @@ struct ContentView: View {
         .onAppear { logEntries = DebugLog.entries() }
     }
     #endif
+
+    // MARK: NFC key
+
+    private var registeredHashes: Set<String> { Set(settings.nfcKeys.map(\.hash)) }
+
+    /// Turning blocking on is free; turning it off requires scanning a registered tag
+    /// unless settings were already unlocked with one.
+    private var blockingBinding: Binding<Bool> {
+        Binding(
+            get: { settings.isEnabled },
+            set: { isOn in
+                guard !isOn, isLocked else {
+                    settings.isEnabled = isOn
+                    return
+                }
+                Task {
+                    if await scanKey(prompt: "Scan one of your tags to turn blocking off.", success: "Blocking turned off.", accepted: registeredHashes) != nil {
+                        settings.isEnabled = false
+                    }
+                }
+            }
+        )
+    }
+
+    private func unlockSettings() async {
+        if await scanKey(prompt: "Scan one of your tags to change settings.", success: "Settings unlocked.", accepted: registeredHashes) != nil {
+            settingsUnlocked = true
+        }
+    }
+
+    private func registerKey() async {
+        guard settings.nfcKeys.count < LockSettings.maxNFCKeys else { return }
+        if let hash = await scanKey(prompt: "Hold the new NFC tag near the top of the iPhone.", success: "Tag registered.", rejected: registeredHashes) {
+            settings.nfcKeys.append(NFCKey(name: "Tag \(settings.nfcKeys.count + 1)", hash: hash))
+        }
+    }
+
+    /// Returns the scanned tag's hash, or nil if cancelled or failed (the error is shown in the NFC section).
+    private func scanKey(prompt: String, success: String, accepted: Set<String>? = nil, rejected: Set<String> = []) async -> String? {
+        nfcMessage = nil
+        do {
+            return try await scanner.scan(prompt: prompt, successMessage: success, accepted: accepted, rejected: rejected)
+        } catch {
+            if !NFCKeyScanner.isCancellation(error) && !(error is CancellationError) {
+                nfcMessage = error.localizedDescription
+            }
+            return nil
+        }
+    }
 
     // MARK: Helpers
 
