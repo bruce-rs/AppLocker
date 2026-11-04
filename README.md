@@ -1,0 +1,47 @@
+# App Locker
+
+An iOS app that blocks the apps you choose all day, except during the time windows you allow. For example, Instagram can be open only from 12:00 to 13:30 and from 19:00 to 20:30.
+
+It uses Apple's Screen Time APIs, so blocked apps show a system block screen and can't be used. App Locker doesn't need to be running for this to work.
+
+## Features
+
+- **Allowed time windows:** choose apps, categories or websites to block, and set up to 10 daily windows when they're allowed.
+- **Emergency unlocks:** open a blocked app from its block screen for a short time. You set the length and how many you get per day. An emergency ends as soon as you leave the app.
+- **NFC tags:** register up to 5 NFC tags, for example one in the kitchen and one in the car. While blocking is on, turning it off or changing any setting needs a scan of one of them.
+- **Stays on your device:** settings are kept on the device, and nothing is sent anywhere.
+
+## Requirements
+
+- Xcode with the iOS 27 SDK
+- An iPhone running iOS 27. The Screen Time APIs don't work in the Simulator.
+- An Apple Developer account
+- NFC tags (optional). Any tag the iPhone can read works, since App Locker only uses the tag's hardware ID (stored as a SHA-256 hash).
+
+## Project structure
+
+| Target                  | What it does                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `AppLocker`             | The main app: choosing apps, windows, emergency settings and NFC tags                                  |
+| `AppLockerMonitor`      | Device Activity Monitor extension: blocks and unblocks apps when windows and emergencies start and end |
+| `AppLockerShieldConfig` | Shield Configuration extension: how the block screen looks                                             |
+| `AppLockerShieldAction` | Shield Action extension: handles the buttons on the block screen, including Emergency                  |
+
+The targets share their settings through an App Group. The shared code is in `AppLocker/Shared/Shared.swift`.
+
+## Building it yourself
+
+The project is signed with my team and identifiers (they are public but won't work for you), so change these first:
+
+1. In each of the 4 targets, under **Signing & Capabilities**, select your own team.
+2. Change the bundle identifiers from `pub.brs.applocker…` to your own prefix.
+3. Change the App Group `group.pub.brs.applocker` to your own:
+   - in all 4 `.entitlements` files
+   - in `appGroupID` in `AppLocker/Shared/Shared.swift`
+4. Build and run the `AppLocker` scheme on your iPhone, then allow Screen Time access when asked.
+
+The Family Controls capability works for development builds. Distributing the app through TestFlight or the App Store also needs Apple to approve the Family Controls (Distribution) entitlement.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
