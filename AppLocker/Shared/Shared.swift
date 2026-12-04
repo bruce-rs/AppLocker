@@ -235,9 +235,26 @@ enum Blocker {
     }
 
     /// Registers one repeating DeviceActivity schedule per allowed window.
+    ///
+    /// Called whenever the app comes to the foreground, not only when settings change: iOS can drop
+    /// the schedules (e.g. when moving to a new phone), and then nothing locks or unlocks on time.
     static func startMonitoring(_ settings: LockSettings) throws {
         let center = DeviceActivityCenter()
-        center.stopMonitoring(center.activities.filter { $0.windowIndex != nil })
+        let registered = Set(center.activities.filter { $0.windowIndex != nil })
+
+        if settings.isEnabled {
+            let expected = Set(settings.windows.enumerated().filter { $0.element.isValid }.map { DeviceActivityName.allowed($0.offset) })
+            let missing = expected.subtracting(registered)
+            if !missing.isEmpty {
+                DebugLog.add("Schedules missing, registering again: \(missing.map(\.rawValue).sorted().joined(separator: ", "))")
+            } else {
+                #if DEBUG
+                DebugLog.add("Schedules OK: \(registered.map(\.rawValue).sorted().joined(separator: ", "))")
+                #endif
+            }
+        }
+
+        center.stopMonitoring(Array(registered))
         guard settings.isEnabled else { return }
 
         for (index, window) in settings.windows.enumerated() where window.isValid {

@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var errorMessage: String?
     @State private var nfcMessage: String?
     @State private var scanner = NFCKeyScanner()
+
     /// Set after scanning a registered tag; cleared when the app goes to the background.
     @State private var settingsUnlocked = false
     @Environment(\.scenePhase) private var scenePhase
@@ -38,16 +39,17 @@ struct ContentView: View {
             .navigationTitle("AppLocker")
             .familyActivityPicker(isPresented: $showPicker, selection: $settings.selection)
             .onChange(of: settings) { apply() }
-            .onChange(of: scenePhase) {
+            .onChange(of: scenePhase, initial: true) {
                 // Not on .inactive: the NFC scan sheet makes the app inactive.
                 if scenePhase == .background { settingsUnlocked = false }
                 guard scenePhase == .active else { return }
                 // The extensions may have changed settings (e.g. emergency unlock).
                 settings = SettingsStore.load()
+                // Re-register the schedules in case iOS dropped them, then fix the shield.
+                scheduleAndReconcile()
                 #if DEBUG
                 logEntries = DebugLog.entries()
                 #endif
-                Blocker.reconcile(settings)
             }
         }
     }
@@ -222,7 +224,8 @@ struct ContentView: View {
     private var debugSection: some View {
         Section("Debug log") {
             DisclosureGroup("Show log (\(logEntries.count))") {
-                ForEach(logEntries.reversed(), id: \.self) { entry in
+                // Identified by position: the same line can appear twice in one second.
+                ForEach(Array(logEntries.enumerated().reversed()), id: \.offset) { _, entry in
                     Text(entry).font(.caption.monospaced())
                 }
             }
@@ -294,6 +297,10 @@ struct ContentView: View {
             settings = saved
             return
         }
+        scheduleAndReconcile()
+    }
+
+    private func scheduleAndReconcile() {
         do {
             try Blocker.startMonitoring(settings)
             errorMessage = nil
