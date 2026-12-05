@@ -7,7 +7,7 @@ It uses Apple's Screen Time APIs, so blocked apps show a system block screen and
 ## Features
 
 - **Allowed time windows:** choose apps, categories or websites to block, and set up to 10 daily windows when they're allowed.
-- **Emergency unlocks:** open a blocked app from its block screen for a short time. You set the length and how many you get per day. An emergency ends as soon as you leave the app.
+- **Emergency unlocks:** open a blocked app from its block screen for a short time. You set the length and how many you get per day. All locked apps stay unlocked until the time is up.
 - **NFC tags:** register up to 5 NFC tags, for example one in the kitchen and one in the car. While blocking is on, turning it off or changing any setting needs a scan of one of them.
 - **Stays on your device:** settings are kept on the device, and nothing is sent anywhere.
 

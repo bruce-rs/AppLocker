@@ -10,6 +10,11 @@ struct ContentView: View {
     @State private var errorMessage: String?
     @State private var nfcMessage: String?
     @State private var scanner = NFCKeyScanner()
+    @State private var renamingKey: NFCKey?
+    @State private var renameText = ""
+    @State private var showRename = false
+    /// The tag found by "Identify a tag", highlighted for a few seconds.
+    @State private var identifiedKeyID: UUID?
 
     /// Set after scanning a registered tag; cleared when the app goes to the background.
     @State private var settingsUnlocked = false
@@ -99,22 +104,45 @@ struct ContentView: View {
 
     private var nfcSection: some View {
         Section {
-            ForEach($settings.nfcKeys) { $key in
-                Label {
-                    TextField("Name", text: $key.name)
-                        .disabled(isLocked)
-                } icon: {
-                    Image(systemName: "wave.3.right.circle.fill")
+            ForEach(settings.nfcKeys) { key in
+                let isIdentified = identifiedKeyID == key.id
+                Button {
+                    startRenaming(key)
+                } label: {
+                    Label {
+                        HStack {
+                            Text(key.displayName)
+                                .foregroundStyle(key.name.isEmpty ? .secondary : .primary)
+                            Spacer()
+                            if isIdentified {
+                                Text("Scanned").font(.caption.bold()).foregroundStyle(.tint)
+                            }
+                        }
+                    } icon: {
+                        Image(systemName: "wave.3.right.circle.fill")
+                    }
                 }
+                .disabled(isLocked)
+                .listRowBackground(isIdentified ? Color.accentColor.opacity(0.2) : nil)
                 .deleteDisabled(isLocked)
+                .moveDisabled(isLocked)
             }
             .onDelete { settings.nfcKeys.remove(atOffsets: $0) }
+            // Touch and hold a row, then drag it.
+            .onMove { settings.nfcKeys.move(fromOffsets: $0, toOffset: $1) }
 
             if settings.nfcKeys.count < LockSettings.maxNFCKeys {
                 Button(settings.nfcKeys.isEmpty ? "Register NFC tag" : "Add another tag") {
                     Task { await registerKey() }
                 }
                 .disabled(isLocked || !NFCKeyScanner.isAvailable)
+            }
+            if !settings.nfcKeys.isEmpty {
+                // Allowed while locked: it only shows which tag is which and changes nothing.
+                Button("Identify a tag") {
+                    Task { await identifyKey() }
+                }
+                .disabled(!NFCKeyScanner.isAvailable)
             }
             if let nfcMessage {
                 Text(nfcMessage).foregroundStyle(.red)
@@ -125,8 +153,17 @@ struct ContentView: View {
             if settings.nfcKeys.isEmpty {
                 Text("Register an NFC tag (sticker, card or key fob) to turn blocking on. Turning it off will require scanning a registered tag.")
             } else {
-                Text("Scan any of these tags to turn blocking off or change settings. Place them where you want to be allowed in, like the kitchen or the car.")
+                Text("Scan any of these tags to turn blocking off or change settings. Place them where you want to be allowed in, like the kitchen or the car. Tap a tag to rename it, or touch and hold to drag it to a new place.")
             }
+        }
+        .alert("Rename tag", isPresented: $showRename, presenting: renamingKey) { key in
+            TextField("Name", text: $renameText)
+            Button("Save") {
+                if let index = settings.nfcKeys.firstIndex(where: { $0.id == key.id }) {
+                    settings.nfcKeys[index].name = renameText.trimmingCharacters(in: .whitespacesAndNewlines)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
         }
     }
 
@@ -216,7 +253,7 @@ struct ContentView: View {
         } header: {
             Text("Emergency unlocks")
         } footer: {
-            Text("Unlock from the block screen for a few minutes of use. Leaving the app ends the emergency; reopening it shows the block screen again within about a minute.")
+            Text("Unlock from the block screen in an emergency. All locked apps stay unlocked until the time is up, even if you leave them.")
         }
     }
 
@@ -271,15 +308,46 @@ struct ContentView: View {
     private func registerKey() async {
         guard settings.nfcKeys.count < LockSettings.maxNFCKeys else { return }
         if let hash = await scanKey(prompt: "Hold the new NFC tag near the top of the iPhone.", success: "Tag registered.", rejected: registeredHashes) {
-            settings.nfcKeys.append(NFCKey(name: "Tag \(settings.nfcKeys.count + 1)", hash: hash))
+            let key = NFCKey(name: "Tag \(settings.nfcKeys.count + 1)", hash: hash)
+            settings.nfcKeys.append(key)
+            startRenaming(key)
+        }
+    }
+
+    private func startRenaming(_ key: NFCKey) {
+        renameText = key.name
+        renamingKey = key
+        showRename = true
+    }
+
+    /// Scans a tag and highlights it in the list, so you can tell which physical tag is which.
+    private func identifyKey() async {
+        let keys = settings.nfcKeys
+        guard let hash = await scanKey(
+            prompt: "Hold a tag near the top of the iPhone to see which one it is.",
+            success: "Tag found.",
+            accepted: registeredHashes,
+            describe: { hash in keys.first { $0.hash == hash }.map { "This is “\($0.displayName)”." } ?? "Tag found." }
+        ), let key = settings.nfcKeys.first(where: { $0.hash == hash }) else { return }
+
+        withAnimation { identifiedKeyID = key.id }
+        try? await Task.sleep(for: .seconds(5))
+        if identifiedKeyID == key.id {
+            withAnimation { identifiedKeyID = nil }
         }
     }
 
     /// Returns the scanned tag's hash, or nil if cancelled or failed (the error is shown in the NFC section).
-    private func scanKey(prompt: String, success: String, accepted: Set<String>? = nil, rejected: Set<String> = []) async -> String? {
+    private func scanKey(
+        prompt: String,
+        success: String,
+        accepted: Set<String>? = nil,
+        rejected: Set<String> = [],
+        describe: ((String) -> String)? = nil
+    ) async -> String? {
         nfcMessage = nil
         do {
-            return try await scanner.scan(prompt: prompt, successMessage: success, accepted: accepted, rejected: rejected)
+            return try await scanner.scan(prompt: prompt, successMessage: success, accepted: accepted, rejected: rejected, describe: describe)
         } catch {
             if !NFCKeyScanner.isCancellation(error) && !(error is CancellationError) {
                 nfcMessage = error.localizedDescription

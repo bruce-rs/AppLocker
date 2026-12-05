@@ -31,16 +31,19 @@ final class NFCKeyScanner: NSObject, NFCTagReaderSessionDelegate {
     private var accepted: Set<String>?
     private var rejected: Set<String> = []
     private var successMessage = ""
+    private var describe: ((String) -> String)?
 
     /// Shows the system NFC sheet and returns the scanned tag's hash.
     /// - Parameters:
     ///   - accepted: When set, any other tag fails with `ScanError.wrongTag`.
     ///   - rejected: Tags that fail with `ScanError.alreadyRegistered`.
+    ///   - describe: Builds the success message from the scanned tag's hash, replacing `successMessage`.
     func scan(
         prompt: String,
         successMessage: String,
         accepted: Set<String>? = nil,
-        rejected: Set<String> = []
+        rejected: Set<String> = [],
+        describe: ((String) -> String)? = nil
     ) async throws -> String {
         guard Self.isAvailable else { throw ScanError.unavailable }
         finish(.failure(CancellationError()))  // A previous scan still pending, if any.
@@ -50,6 +53,7 @@ final class NFCKeyScanner: NSObject, NFCTagReaderSessionDelegate {
             self.accepted = accepted
             self.rejected = rejected
             self.successMessage = successMessage
+            self.describe = describe
 
             // No select identifiers given means "use everything listed in Info.plist".
             let session = NFCTagReaderSession(
@@ -113,7 +117,7 @@ final class NFCKeyScanner: NSObject, NFCTagReaderSessionDelegate {
             return
         }
 
-        session.alertMessage = successMessage
+        session.alertMessage = describe?(hash) ?? successMessage
         session.invalidate()
         finish(.success(hash))
     }

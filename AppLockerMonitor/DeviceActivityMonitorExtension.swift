@@ -38,11 +38,4 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         guard activity == .emergency, SettingsStore.load().emergencyStartedAt != nil else { return }
         Blocker.endEmergency(reason: "time limit")
     }
-
-    override func eventDidReachThreshold(_ event: DeviceActivityEvent.Name, activity: DeviceActivityName) {
-        super.eventDidReachThreshold(event, activity: activity)
-
-        guard activity == .emergency, let minutes = event.emergencyMinutes else { return }
-        Blocker.handleEmergencyUsage(minutesUsed: minutes)
-    }
 }

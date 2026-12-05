@@ -21,15 +21,6 @@ extension DeviceActivityName {
     }
 }
 
-extension DeviceActivityEvent.Name {
-    /// Fires once the locked apps have been used for `minutes` during an emergency.
-    static func emergencyUsage(_ minutes: Int) -> Self { Self("emergency-\(minutes)") }
-
-    var emergencyMinutes: Int? {
-        rawValue.hasPrefix("emergency-") ? Int(rawValue.dropFirst("emergency-".count)) : nil
-    }
-}
-
 // MARK: - Model
 
 /// A daily time range during which the locked apps are usable. Minutes since midnight.
@@ -67,7 +58,7 @@ struct LockSettings: Codable, Equatable {
     var nfcKeys: [NFCKey] = []
     static let maxNFCKeys = 5
 
-    /// Minutes of actual use one emergency unlock grants.
+    /// How long one emergency unlock keeps the locked apps unlocked.
     var emergencyMinutes = 15
     var emergenciesPerDay = 1
 
@@ -126,6 +117,8 @@ struct NFCKey: Codable, Identifiable, Hashable {
     var name: String
     /// SHA-256 of the tag's hardware ID.
     var hash: String
+
+    var displayName: String { name.isEmpty ? "Unnamed tag" : name }
 }
 
 enum SettingsStore {
@@ -267,17 +260,10 @@ enum Blocker {
         }
     }
 
-    /// How much wall-clock time may pass beyond actual usage before we assume the user left the app.
-    static let leaveTolerance: TimeInterval = 45
-
-    /// Unlocks for at most `emergencyMinutes`. Called from the shield's secondary button.
+    /// Unlocks all locked apps for `emergencyMinutes`. Called from the shield's secondary button.
     ///
-    /// The emergency always ends `emergencyMinutes` after it starts: schedules must be at least
-    /// 15 minutes long, so shorter emergencies end on the schedule's `warningTime` callback.
-    ///
-    /// iOS doesn't report when the user leaves an app, so we also register a usage event per minute.
-    /// When one fires and more wall-clock time has passed than minutes used, the user left and
-    /// came back: the emergency ends early and the shield returns (see `handleEmergencyUsage`).
+    /// The apps stay unlocked for the whole time, even after leaving them. Schedules must be at
+    /// least 15 minutes long, so shorter emergencies end on the schedule's `warningTime` callback.
     @discardableResult
     static func startEmergency(now: Date = .now) -> Bool {
         var settings = SettingsStore.load()
@@ -297,22 +283,11 @@ enum Blocker {
             warningTime: intervalMinutes > minutes ? DateComponents(minute: intervalMinutes - minutes) : nil
         )
 
-        let selection = settings.selection
-        let events = Dictionary(uniqueKeysWithValues: (1...minutes).map { minute in
-            (DeviceActivityEvent.Name.emergencyUsage(minute), DeviceActivityEvent(
-                applications: selection.applicationTokens,
-                categories: selection.categoryTokens,
-                webDomains: selection.webDomainTokens,
-                threshold: DateComponents(minute: minute),
-                includesPastActivity: false
-            ))
-        })
-
         let center = DeviceActivityCenter()
         center.stopMonitoring([.emergency])
         // Without a registered end event the shield would never come back, so bail out on failure.
         do {
-            try center.startMonitoring(.emergency, during: schedule, events: events)
+            try center.startMonitoring(.emergency, during: schedule)
         } catch {
             DebugLog.add("Emergency failed to schedule: \(error.localizedDescription)")
             return false
@@ -326,23 +301,6 @@ enum Blocker {
         unshield()
         DebugLog.add("Emergency started: \(minutes) min, \(settings.emergenciesLeftToday) left today")
         return true
-    }
-
-    /// Called each time another minute of use has been reached during an emergency.
-    static func handleEmergencyUsage(minutesUsed: Int, now: Date = .now) {
-        let settings = SettingsStore.load()
-        guard let startedAt = settings.emergencyStartedAt else {
-            DebugLog.add("Usage \(minutesUsed) min ignored: no emergency running")
-            return
-        }
-
-        let idleTime = now.timeIntervalSince(startedAt) - TimeInterval(minutesUsed * 60)
-        DebugLog.add("Usage \(minutesUsed) min, idle \(Int(idleTime))s")
-        if minutesUsed >= settings.emergencyMinutes {
-            endEmergency(reason: "all minutes used")
-        } else if idleTime > leaveTolerance {
-            endEmergency(reason: "app was left")
-        }
     }
 
     static func endEmergency(reason: String) {
