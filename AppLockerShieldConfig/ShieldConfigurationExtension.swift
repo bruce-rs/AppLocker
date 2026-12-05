@@ -21,23 +21,18 @@ class ShieldConfigurationExtension: ShieldConfigurationDataSource {
     }
 
     private func makeConfiguration(name: String?) -> ShieldConfiguration {
-        let settings = SettingsStore.load()
-        let subtitle = Blocker.nextUnlock(settings).map { "Available again at \($0)." } ?? "No allowed windows set."
+        let content = ShieldContent(appName: name, settings: SettingsStore.load())
 
         return ShieldConfiguration(
             backgroundBlurStyle: .systemUltraThinMaterialDark,
             backgroundColor: UIColor.black.withAlphaComponent(0.6),
-            icon: UIImage(systemName: "lock.fill"),
-            title: .init(text: "\(name ?? "This app") is locked", color: .white),
-            subtitle: .init(text: subtitle, color: .lightGray),
+            // Symbols render black by default, which is invisible on the dark background.
+            icon: UIImage(systemName: "lock.fill")?.withTintColor(.white, renderingMode: .alwaysOriginal),
+            title: .init(text: content.title, color: .white),
+            subtitle: .init(text: content.subtitle, color: .lightGray),
             primaryButtonLabel: .init(text: "Close", color: .black),
             primaryButtonBackgroundColor: .white,
-            secondaryButtonLabel: settings.emergencyAvailable
-                ? .init(
-                    text: "Emergency: \(settings.emergencyMinutes) min (\(settings.emergenciesLeftToday) left)",
-                    color: .white
-                )
-                : nil
+            secondaryButtonLabel: content.emergencyButton.map { .init(text: $0, color: .white) }
         )
     }
 }

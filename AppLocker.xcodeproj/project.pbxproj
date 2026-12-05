@@ -38,6 +38,13 @@
 			remoteGlobalIDString = 32C98B4E3081CAD70051A0BC;
 			remoteInfo = AppLockerShieldConfig;
 		};
+		32EEFF3830C3CB8F001012D9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000100000000;
+			remoteInfo = AppLocker;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -62,6 +69,7 @@
 		32C98B3D3081CABF0051A0BC /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
 		32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AppLockerShieldConfig.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		32C98B513081CAD70051A0BC /* ManagedSettingsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettingsUI.framework; path = Library/Frameworks/ManagedSettingsUI.framework; sourceTree = DEVELOPER_DIR; };
+		32EEFF3430C3CB8F001012D9 /* AppLockerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppLockerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -93,8 +101,10 @@
 				Shared/Blocker.swift,
 				"Shared/Blocker+Emergency.swift",
 				Shared/DebugLog.swift,
+				Shared/IntervalAction.swift,
 				Shared/Models.swift,
 				Shared/SettingsStore.swift,
+				Shared/ShieldContent.swift,
 			);
 			target = 32C98B263081CA860051A0BC /* AppLockerMonitor */;
 		};
@@ -105,8 +115,10 @@
 				Shared/Blocker.swift,
 				"Shared/Blocker+Emergency.swift",
 				Shared/DebugLog.swift,
+				Shared/IntervalAction.swift,
 				Shared/Models.swift,
 				Shared/SettingsStore.swift,
+				Shared/ShieldContent.swift,
 			);
 			target = 32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */;
 		};
@@ -117,8 +129,10 @@
 				Shared/Blocker.swift,
 				"Shared/Blocker+Emergency.swift",
 				Shared/DebugLog.swift,
+				Shared/IntervalAction.swift,
 				Shared/Models.swift,
 				Shared/SettingsStore.swift,
+				Shared/ShieldContent.swift,
 			);
 			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
 		};
@@ -159,6 +173,11 @@
 			path = AppLockerShieldConfig;
 			sourceTree = "<group>";
 		};
+		32EEFF3530C3CB8F001012D9 /* AppLockerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppLockerTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -186,6 +205,11 @@
 				32C98B523081CAD70051A0BC /* ManagedSettingsUI.framework in Frameworks */,
 			);
 		};
+		32EEFF3130C3CB8F001012D9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -196,6 +220,7 @@
 				32C98B2B3081CA860051A0BC /* AppLockerMonitor */,
 				32C98B3F3081CABF0051A0BC /* AppLockerShieldAction */,
 				32C98B533081CAD70051A0BC /* AppLockerShieldConfig */,
+				32EEFF3530C3CB8F001012D9 /* AppLockerTests */,
 				32C98B283081CA860051A0BC /* Frameworks */,
 				000000000000000000000020 /* Products */,
 			);
@@ -208,6 +233,7 @@
 				32C98B273081CA860051A0BC /* AppLockerMonitor.appex */,
 				32C98B3C3081CABF0051A0BC /* AppLockerShieldAction.appex */,
 				32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */,
+				32EEFF3430C3CB8F001012D9 /* AppLockerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -303,6 +329,27 @@
 			productReference = 32C98B4F3081CAD70051A0BC /* AppLockerShieldConfig.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		32EEFF3330C3CB8F001012D9 /* AppLockerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32EEFF3A30C3CB8F001012D9 /* Build configuration list for PBXNativeTarget "AppLockerTests" */;
+			buildPhases = (
+				32EEFF3030C3CB8F001012D9 /* Sources */,
+				32EEFF3130C3CB8F001012D9 /* Frameworks */,
+				32EEFF3230C3CB8F001012D9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				32EEFF3930C3CB8F001012D9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				32EEFF3530C3CB8F001012D9 /* AppLockerTests */,
+			);
+			name = AppLockerTests;
+			productName = AppLockerTests;
+			productReference = 32EEFF3430C3CB8F001012D9 /* AppLockerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -310,7 +357,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					000000000000000100000000 = {
@@ -324,6 +371,10 @@
 					};
 					32C98B4E3081CAD70051A0BC = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					32EEFF3330C3CB8F001012D9 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 000000000000000100000000;
 					};
 				};
 			};
@@ -345,6 +396,7 @@
 				32C98B263081CA860051A0BC /* AppLockerMonitor */,
 				32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */,
 				32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */,
+				32EEFF3330C3CB8F001012D9 /* AppLockerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -366,6 +418,11 @@
 			);
 		};
 		32C98B4D3081CAD70051A0BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		32EEFF3230C3CB8F001012D9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -393,6 +450,11 @@
 			files = (
 			);
 		};
+		32EEFF3030C3CB8F001012D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -410,6 +472,11 @@
 			isa = PBXTargetDependency;
 			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
 			targetProxy = 32C98B583081CAD70051A0BC /* PBXContainerItemProxy */;
+		};
+		32EEFF3930C3CB8F001012D9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000100000000 /* AppLocker */;
+			targetProxy = 32EEFF3830C3CB8F001012D9 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -561,6 +628,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "AppLocker-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "App Locker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NFCReaderUsageDescription = "App Locker scans your NFC tag to confirm you can turn blocking off.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -608,6 +676,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "AppLocker-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "App Locker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NFCReaderUsageDescription = "App Locker scans your NFC tag to confirm you can turn blocking off.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -823,6 +892,55 @@
 			};
 			name = Release;
 		};
+		32EEFF3B30C3CB8F001012D9 /* Debug configuration for PBXNativeTarget "AppLockerTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AppLocker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AppLocker";
+			};
+			name = Debug;
+		};
+		32EEFF3C30C3CB8F001012D9 /* Release configuration for PBXNativeTarget "AppLockerTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HQ4H393GJ2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = pub.brs.applocker.AppLockerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AppLocker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AppLocker";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -863,6 +981,14 @@
 			buildConfigurations = (
 				32C98B5D3081CAD70051A0BC /* Debug configuration for PBXNativeTarget "AppLockerShieldConfig" */,
 				32C98B5E3081CAD70051A0BC /* Release configuration for PBXNativeTarget "AppLockerShieldConfig" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		32EEFF3A30C3CB8F001012D9 /* Build configuration list for PBXNativeTarget "AppLockerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32EEFF3B30C3CB8F001012D9 /* Debug configuration for PBXNativeTarget "AppLockerTests" */,
+				32EEFF3C30C3CB8F001012D9 /* Release configuration for PBXNativeTarget "AppLockerTests" */,
 			);
 			defaultConfigurationName = Release;
 		};

@@ -2,13 +2,14 @@ import DeviceActivity
 import ManagedSettings
 
 /// Woken by the system at the start/end of each scheduled window, even when the app isn't running.
+/// The decisions are in `IntervalAction`; this only logs and carries them out.
 class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
         DebugLog.add("Interval started: \(activity.rawValue)")
 
-        guard activity.windowIndex != nil, SettingsStore.load().isEnabled else { return }
-        Blocker.unshield()
+        let settings = SettingsStore.load()
+        perform(.whenStarted(activity, settings: settings), settings: settings)
     }
 
     override func intervalDidEnd(for activity: DeviceActivityName) {
@@ -16,26 +17,23 @@ class DeviceActivityMonitorExtension: DeviceActivityMonitor {
         DebugLog.add("Interval ended: \(activity.rawValue)")
 
         let settings = SettingsStore.load()
-        guard settings.isEnabled else { return }
-
-        if activity == .emergency {
-            if settings.emergencyStartedAt != nil {
-                Blocker.endEmergency(reason: "time limit")
-            }
-        } else if let index = activity.windowIndex {
-            // Ignore the window that just ended: the callback can fire a few seconds early.
-            if !Blocker.isAllowed(settings, excluding: index) {
-                Blocker.shield(settings)
-            }
-        }
+        perform(.whenEnded(activity, settings: settings), settings: settings)
     }
 
-    /// For emergencies shorter than 15 minutes, this fires when the emergency's length is up.
     override func intervalWillEndWarning(for activity: DeviceActivityName) {
         super.intervalWillEndWarning(for: activity)
         DebugLog.add("Interval warning: \(activity.rawValue)")
 
-        guard activity == .emergency, SettingsStore.load().emergencyStartedAt != nil else { return }
-        Blocker.endEmergency(reason: "time limit")
+        let settings = SettingsStore.load()
+        perform(.whenWarned(activity, settings: settings), settings: settings)
+    }
+
+    private func perform(_ action: IntervalAction, settings: LockSettings) {
+        switch action {
+        case .none: break
+        case .unshield: Blocker.unshield()
+        case .shield: Blocker.shield(settings)
+        case .endEmergency: Blocker.endEmergency(reason: "time limit")
+        }
     }
 }

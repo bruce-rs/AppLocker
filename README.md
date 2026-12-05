@@ -42,6 +42,10 @@ The project is signed with my team and identifiers (they are public but won't wo
 
 The Family Controls capability works for development builds. Distributing the app through TestFlight or the App Store also needs Apple to approve the Family Controls (Distribution) entitlement.
 
+## Tests
+
+`AppLockerTests` covers the logic that decides when apps are locked, what the extensions do when a window or emergency starts or ends, the block screen's text, and loading settings saved by older versions. Run them with ⌘U on the `AppLocker` scheme, on any iOS Simulator. The parts that need a real iPhone (Screen Time shields, schedules and NFC) aren't unit tested.
+
 ## Secret scanning
 
 A pre-commit hook runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and stops the commit if it finds a key, token or password. Enable it once after cloning:
