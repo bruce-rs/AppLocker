@@ -8,7 +8,7 @@ It uses Apple's Screen Time APIs, so blocked apps show a system block screen and
 
 - **Allowed time windows:** choose apps, categories or websites to block, and set up to 10 daily windows when they're allowed.
 - **Emergency unlocks:** open a blocked app from its block screen for a short time. You set the length and how many you get per day. All locked apps stay unlocked until the time is up.
-- **NFC tags:** register up to 5 NFC tags, for example one in the kitchen and one in the car. While blocking is on, turning it off or changing any setting needs a scan of one of them.
+- **NFC tags:** register up to 10 NFC tags, for example one in the kitchen and one in the car. While blocking is on, turning it off or changing any setting needs a scan of one of them.
 - **Stays on your device:** settings are kept on the device, and nothing is sent anywhere.
 
 ## Requirements
@@ -27,7 +27,7 @@ It uses Apple's Screen Time APIs, so blocked apps show a system block screen and
 | `AppLockerShieldConfig` | Shield Configuration extension: how the block screen looks                                             |
 | `AppLockerShieldAction` | Shield Action extension: handles the buttons on the block screen, including Emergency                  |
 
-The targets share their settings through an App Group. The shared code is in `AppLocker/Shared/Shared.swift`.
+The targets share their settings through an App Group. The code they share is in `AppLocker/Shared/`; each file there is also a member of the three extension targets.
 
 ## Building it yourself
 
@@ -37,7 +37,7 @@ The project is signed with my team and identifiers (they are public but won't wo
 2. Change the bundle identifiers from `pub.brs.applocker…` to your own prefix.
 3. Change the App Group `group.pub.brs.applocker` to your own:
    - in all 4 `.entitlements` files
-   - in `appGroupID` in `AppLocker/Shared/Shared.swift`
+   - in `appGroupID` in `AppLocker/Shared/AppGroup.swift`
 4. Build and run the `AppLocker` scheme on your iPhone, then allow Screen Time access when asked.
 
 The Family Controls capability works for development builds. Distributing the app through TestFlight or the App Store also needs Apple to approve the Family Controls (Distribution) entitlement.

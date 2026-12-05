@@ -89,21 +89,36 @@
 		32C98B633081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerMonitor" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Shared/Shared.swift,
+				Shared/AppGroup.swift,
+				Shared/Blocker.swift,
+				"Shared/Blocker+Emergency.swift",
+				Shared/DebugLog.swift,
+				Shared/Models.swift,
+				Shared/SettingsStore.swift,
 			);
 			target = 32C98B263081CA860051A0BC /* AppLockerMonitor */;
 		};
 		32C98B643081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldAction" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Shared/Shared.swift,
+				Shared/AppGroup.swift,
+				Shared/Blocker.swift,
+				"Shared/Blocker+Emergency.swift",
+				Shared/DebugLog.swift,
+				Shared/Models.swift,
+				Shared/SettingsStore.swift,
 			);
 			target = 32C98B3B3081CABF0051A0BC /* AppLockerShieldAction */;
 		};
 		32C98B653081CBFD0051A0BC /* Exceptions for "AppLocker" folder in "AppLockerShieldConfig" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Shared/Shared.swift,
+				Shared/AppGroup.swift,
+				Shared/Blocker.swift,
+				"Shared/Blocker+Emergency.swift",
+				Shared/DebugLog.swift,
+				Shared/Models.swift,
+				Shared/SettingsStore.swift,
 			);
 			target = 32C98B4E3081CAD70051A0BC /* AppLockerShieldConfig */;
 		};
