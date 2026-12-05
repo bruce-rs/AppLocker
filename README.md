@@ -42,6 +42,15 @@ The project is signed with my team and identifiers (they are public but won't wo
 
 The Family Controls capability works for development builds. Distributing the app through TestFlight or the App Store also needs Apple to approve the Family Controls (Distribution) entitlement.
 
+## Secret scanning
+
+A pre-commit hook runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and stops the commit if it finds a key, token or password. Enable it once after cloning:
+
+```sh
+brew install gitleaks
+git config core.hooksPath .githooks
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
