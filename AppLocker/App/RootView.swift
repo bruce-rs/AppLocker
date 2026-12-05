@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var authorization = AuthorizationCenter.shared
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
     var body: some View {
         NavigationStack {
@@ -15,6 +16,7 @@ struct RootView: View {
                 PermissionView()
             }
         }
+        .preferredColorScheme(appearance.colorScheme)
         .onChange(of: model.settings) { model.settingsDidChange() }
         .onChange(of: scenePhase, initial: true) {
             switch scenePhase {

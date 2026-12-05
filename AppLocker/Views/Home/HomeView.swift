@@ -6,6 +6,7 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @State private var isPickerPresented = false
     @State private var isDebugLogPresented = false
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
     var body: some View {
         @Bindable var model = model
@@ -52,6 +53,17 @@ struct HomeView: View {
                     TagsView()
                 } label: {
                     SetupRow(title: "NFC tags", summary: tagsSummary, systemImage: "wave.3.right", color: .green)
+                }
+            }
+
+            // Only changes how the app looks, so it stays available while settings are locked.
+            Section {
+                Picker(selection: $appearance) {
+                    ForEach(Appearance.allCases) { appearance in
+                        Text(appearance.title).tag(appearance)
+                    }
+                } label: {
+                    SetupRow(title: "Appearance", systemImage: "circle.lefthalf.filled", color: .gray)
                 }
             }
         }

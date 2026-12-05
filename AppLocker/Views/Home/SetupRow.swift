@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// A Settings-style row: a colored icon, a title and a one-line summary.
+/// A Settings-style row: a colored icon, a title and an optional one-line summary.
 struct SetupRow: View {
     let title: String
-    let summary: String
+    var summary: String?
     let systemImage: String
     let color: Color
 
@@ -18,10 +18,12 @@ struct SetupRow: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .foregroundStyle(.primary)
-                Text(summary)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                if let summary {
+                    Text(summary)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
         }
         .padding(.vertical, 2)
